@@ -1,5 +1,7 @@
 let { GoogleGenAI } = require("@google/genai");
 
+let lastError;
+
 let apiKeys = [
   process.env.PDFChat1,
   process.env.PDFChat2,

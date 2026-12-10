@@ -5,7 +5,9 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "nodemon Server.js",
-    "start": "node Server.js"
+    "start": "node Server.js",
+    "lint": "eslint .",
+    "build": "node --check Server.js"
   },
   "keywords": [],
   "author": "",
@@ -31,5 +33,10 @@
     "nodemon": "^3.1.10",
     "pdf-parse": "^2.4.5",
     "sentence-splitter": "^5.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0"
   }
 }
