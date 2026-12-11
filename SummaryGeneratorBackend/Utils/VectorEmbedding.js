@@ -23,11 +23,18 @@ let PDFTextVector = async (data) => {
         contents: data,
       });
 
-      console.log(
-        " Vector embedding generated successfully",
-        response.embeddings[0]?.values,
-      );
-      return response.embeddings.map((e) => e.values);
+      const vectors = response.embeddings?.map((embedding) => embedding.values);
+
+      if (
+        !vectors ||
+        vectors.length !== (Array.isArray(data) ? data.length : 1) ||
+        vectors.some((vector) => !Array.isArray(vector) || vector.length !== 3072)
+      ) {
+        throw new Error("Embedding response did not contain valid 3072-dimension vectors.");
+      }
+
+      console.log(`Generated ${vectors.length} 3072-dimension embedding(s).`);
+      return vectors;
     } catch (error) {
       lastError = error;
       console.warn(` API key failed, trying next...`);
@@ -36,7 +43,7 @@ let PDFTextVector = async (data) => {
   }
 
   //  All keys failed, throw error
-  console.log(" All API keys exhausted:", lastError);
+  console.error("All embedding API keys failed:", lastError?.message);
 
   const status =
     lastError?.status || lastError?.response?.status || lastError?.error?.code;

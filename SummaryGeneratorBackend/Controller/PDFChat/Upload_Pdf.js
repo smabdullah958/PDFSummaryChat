@@ -1,6 +1,7 @@
 let PDFTextExtractor = require("../../Utils/TextExtractor.js");
-let PDFTextChromaDb = require("../../Utils/PDFTextChromaDb.js");
+let PDFTextMongoDb = require("../../Utils/PDFTextMongoDb.js");
 let ChatDatabase = require("../../Models/PDFDatabase.js");
+let PDFChunkDatabase = require("../../Models/PDFChunkDatabase.js");
 let Chat = async (req, res) => {
   //to store the id  of a pdf text
   let saveTextID = null;
@@ -28,23 +29,27 @@ let Chat = async (req, res) => {
     let result = await ChatData.save();
     //store pdf id
     saveTextID = result._id;
-    //here we can convert the text into a vector embedding
-    let Chromadb = await PDFTextChromaDb(PDFText.text, result._id.toString());
-    console.log("convert the text into a vector embedding");
-    //only send response if the chromdb generate the embedding successfully
-    if (Chromadb) {
-      res.status(200).json({
-        message: "Chat saved successfully",
-        ShowChat: true,
-        ChatId: result._id,
-      });
-    }
+    await PDFTextMongoDb(
+      PDFText.text,
+      result._id.toString(),
+      req.user._id,
+    );
+
+    res.status(200).json({
+      message: "Chat saved successfully",
+      ShowChat: true,
+      ChatId: result._id,
+    });
   } catch (error) {
     console.log("internal eror", error);
 
     if (saveTextID) {
-      await ChatDatabase.findByIdAndDelete(saveTextID);
-      console.log("text is deleted successfully", saveTextID);
+      try {
+        await PDFChunkDatabase.deleteMany({ chatId: saveTextID.toString() });
+        await ChatDatabase.findByIdAndDelete(saveTextID);
+      } catch (cleanupError) {
+        console.error("Failed to clean up incomplete PDF ingestion:", cleanupError.message);
+      }
     }
 
     //if APi is a free tier is completed than show issue

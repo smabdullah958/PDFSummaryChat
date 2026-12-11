@@ -1,5 +1,4 @@
 require("dotenv").config();
-console.log("connection", process.env.Connection);
 let mongoose = require("mongoose");
 
 let Sch = new mongoose.Schema({

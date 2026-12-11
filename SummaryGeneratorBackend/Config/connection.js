@@ -1,10 +1,14 @@
-require("dotenv").config();
-let connection = process.env.Connection;
-//mongose connection
-let mongoose = require("mongoose");
+const mongoose = require("mongoose");
 
-let databaseconnection = () => {
-  mongoose.connect(connection);
-  console.log("Database connected successfully");
-};
-module.exports = databaseconnection;
+async function DatabaseConnection() {
+  const connection = process.env.Connection;
+
+  if (!connection) {
+    throw new Error("MongoDB connection string (Connection) is not configured.");
+  }
+
+  await mongoose.connect(connection);
+  console.log("MongoDB connected successfully");
+}
+
+module.exports = DatabaseConnection;

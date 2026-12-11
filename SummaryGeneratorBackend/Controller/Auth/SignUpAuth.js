@@ -1,5 +1,4 @@
 require("dotenv").config();
-console.log(process.env.SecretKey);
 let DataBase = require("../../Models/UserDatabase");
 let { validationResult } = require("express-validator");
 let bcrypt = require("bcrypt");
@@ -51,7 +50,6 @@ let SignUpAuth = async (req, res) => {
 
     //save ina databse bro
     await result.save();
-    console.log(Password, Role);
     res
       .status(200)
       .json({ message: "account is created successfully", result });

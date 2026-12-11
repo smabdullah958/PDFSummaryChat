@@ -1,4 +1,5 @@
 let PDFID = require("../../Models/PDFDatabase");
+let mongoose = require("mongoose");
 let FindingSimilarty = require("../../Utils/FindingSimilarty");
 let LLMAnswere = require("../../Utils/AskQuestionLLM");
 let AskQuestion = async (req, res) => {
@@ -10,14 +11,20 @@ let AskQuestion = async (req, res) => {
         .status(400)
         .json({ message: "pdf is empty or question required" });
     }
+    if (!mongoose.Types.ObjectId.isValid(ChatID)) {
+      return res.status(400).json({ message: "pdf id is incorrect" });
+    }
     console.log(Question);
 
-    let CheckPDFID = await PDFID.findOne({ _id: ChatID });
+    let CheckPDFID = await PDFID.findOne({
+      _id: ChatID,
+      UserID: req.user._id,
+    });
     if (!CheckPDFID) {
       return res.status(400).json({ message: "pdf id is incorrect" });
     }
 
-    let result = await FindingSimilarty(ChatID, Question);
+    let result = await FindingSimilarty(ChatID, Question, req.user._id);
     console.log("similarty is find ");
 
     // Check if relevant chunks were found
@@ -55,6 +62,10 @@ let AskQuestion = async (req, res) => {
       return res.status(400).json({
         errorMessage: error.message || "only 100 pages are allowed",
       });
+    }
+
+    if (error?.status === 503) {
+      return res.status(503).json({ errorMessage: error.message });
     }
 
     res.status(500).json({
