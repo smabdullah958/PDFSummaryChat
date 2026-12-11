@@ -1,75 +1,14 @@
 "use client";
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import LogIn from "../Buttons/LogIn";
-import LogOut from "../Buttons/LogOut";
+import { FileText, Menu, X, PanelsTopLeft, MessagesSquare } from "lucide-react";
+import { useDispatch } from "react-redux";
 import { ClearState } from "@/Libraries/ReduxToolkit/Slices/ChatPDFSlice";
 import { clearState } from "@/Libraries/ReduxToolkit/Slices/SummarySlice";
-import { useDispatch } from "react-redux";
-
-const AdminMobileHeader = () => {
-  let dispatch = useDispatch();
-  const [showMenu, setShowMenu] = useState(false);
-
-  let closeMenu = () => {
-    setTimeout(() => {
-      setShowMenu(false);
-    }, 300);
-    dispatch(clearState());
-    dispatch(ClearState());
-  };
-
-  return (
-    <header className="md:hidden bg-[#92c7f2] shadow-lg ">
-      {/* Top bar with logo + burger */}
-      <div className=" px-6 flex items-center justify-between h-16">
-        {/* Burger button */}
-        {showMenu ? (
-          //CROSS ICON
-          <span className="mr-5">
-            <button onClick={() => setShowMenu(false)}>
-              <span className="absolute w-6 h-[2px] bg-white rotate-45 "></span>
-              <span className="absolute w-6 h-[2px] bg-white -rotate-45"></span>
-            </button>
-          </span>
-        ) : (
-          <button
-            onClick={() => setShowMenu(true)}
-            className="focus:outline-none"
-          >
-            <Image src="/burger.webp" alt="menu" width={30} height={30} />
-          </button>
-        )}
-        <div>
-          <LogOut />
-          <LogIn />
-        </div>
-      </div>
-
-      {/* Slide-down menu */}
-      {showMenu && (
-        <div className="absolute top-16 left-0 w-full bg-[#92c7f2] shadow-md z-50 animate-slideDown">
-          <nav className="flex flex-col gap-4 p-6 text-lg font-medium">
-            <Link
-              onClick={closeMenu}
-              href="/UserDashboard"
-              className="text-white hover:bg-white/20 rounded-lg px-4 py-2 transition"
-            >
-              📄 Documents
-            </Link>
-            <Link
-              onClick={closeMenu}
-              href="/UserDashboard/AskQuestions"
-              className="text-white hover:bg-white/20 rounded-lg px-4 py-2 transition"
-            >
-              ❓ Ask Questions
-            </Link>
-          </nav>
-        </div>
-      )}
-    </header>
-  );
-};
-
-export default AdminMobileHeader;
+import LogIn from "../Buttons/LogIn";
+import LogOut from "../Buttons/LogOut";
+export default function AdminMobileHeader() {
+  const dispatch = useDispatch(); const [showMenu, setShowMenu] = useState(false);
+  const closeMenu = () => { setShowMenu(false); dispatch(clearState()); dispatch(ClearState()); };
+  return <header className="sticky top-0 z-50 border-b border-[#e6e9e4] bg-white md:hidden"><div className="flex h-16 items-center justify-between px-4"><Link href="/UserDashboard" onClick={closeMenu} className="flex items-center gap-2 font-semibold"><span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#246b55] text-white"><FileText size={16}/></span>Papertrail<span className="text-[#246b55]">.</span></Link><div className="flex items-center gap-2"><LogIn/><LogOut/><button aria-label="Toggle navigation" onClick={() => setShowMenu(!showMenu)} className="rounded-lg p-2">{showMenu ? <X size={20}/> : <Menu size={20}/>}</button></div></div>{showMenu && <nav className="border-t border-[#e6e9e4] bg-white p-3"><Link href="/UserDashboard" onClick={closeMenu} className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-[#46524b] hover:bg-[#f4f6f3]"><PanelsTopLeft size={17}/>Summarize</Link><Link href="/UserDashboard/AskQuestions" onClick={closeMenu} className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium text-[#46524b] hover:bg-[#f4f6f3]"><MessagesSquare size={17}/>Ask your PDF</Link></nav>}</header>;
+}

@@ -44,16 +44,15 @@ const SummaryOptions = ({ PdfFile }) => {
 
   return (
     <div
-      className="mt-10 2xl:mt-20 w-72 sm:w-96 xl:w-[40vw] 2xl:w-[30vw] bg-gray-100 py-10  md:p-10  
-   rounded-3xl text-black opacity-100 border-2 border-gray-300 border-dotted px-10 mb-10"
+      className="surface-card mt-5 w-full max-w-3xl p-5 sm:p-8"
     >
-      <h1 className="font-bold text-xl mb-5">Summary options </h1>
-      Language{" "}
+      <h1 className="mb-5 text-base font-semibold tracking-tight">Summary preferences</h1>
+      <label className="field-label" htmlFor="summary-language">Language</label>
       <select
         onChange={HandleDropDown}
         value={options.Language}
         name="Language"
-        className="border-2 border-solid broder-black mb-5 mt-2 p-3 rounded-xl bg-gray-100 w-full "
+        id="summary-language" className="field-control mb-4"
       >
         <option value="English">English</option>
         <option value="Urdu">Urdu</option>
@@ -61,31 +60,29 @@ const SummaryOptions = ({ PdfFile }) => {
         <option value="Balochi">Balochi</option>
         <option value="Pashto">Pashto</option>
       </select>
-      Format{" "}
+      <label className="field-label" htmlFor="summary-format">Format</label>
       <select
         onChange={HandleDropDown}
         value={options.Format}
         name="Format"
-        className="border-2 border-solid broder-black mt-2 mb-5 p-3 rounded-xl bg-gray-100 w-full "
+        id="summary-format" className="field-control mb-4"
       >
         <option value="Paragraph">Paragraph</option>
         <option value="Bullet Points">Bullet Points</option>
       </select>
-      Length{" "}
+      <label className="field-label" htmlFor="summary-length">Length</label>
       <select
         onChange={HandleDropDown}
         value={options.Length}
         name="Length"
-        className="border-2 border-solid broder-black mt-2 p-3 rounded-xl bg-gray-100 w-full "
+        id="summary-length" className="field-control"
       >
         <option value="Short">Short</option>
         <option value="Detail">Detail</option>
       </select>
       <button
         onClick={handleForm}
-        className={` mt-10 p-4 rounded-xl   w-full font-bold 
-        ${Loading ? "opacity-30 bg-[#7eb6f1]" : "opacity-100 bg-[#7eb6f1] hover:bg-[#8abff9]  duration-300 transition"}
-        `}
+        className={`primary-button mt-6 min-h-12 w-full px-4 text-sm ${Loading ? "opacity-50" : ""}`}
       >
         {Loading ? <Loader /> : "Generate Summary"}
       </button>

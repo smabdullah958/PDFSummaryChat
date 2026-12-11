@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import LoginForm from "@/Components/Form/LoginForm";
 
 import { useDispatch, useSelector } from "react-redux";
@@ -29,26 +30,28 @@ const LogIn = () => {
         <button
           onClick={handlebutton}
           disabled={IsLogIn}
-          className={`px-6 py-2 rounded-xl bg-gradient-to-r from-[#3fb7eb] to-[#23a4dc]  text-white font-semibold shadow-lg hover:bg-gradient-to-r from-[#3fb7eb] to-[#23a4dc] hover:from-[#0693cf] hover:to-[#0f94cd]  transition-all duration-500 transform hover:scale-105 active:scale-95 ${IsLogIn ? "opacity-0" : "opacity-100"}`}
+          className="soft-button px-4 py-2 text-sm font-semibold"
         >
           Log in
         </button>
       )}
 
-      {ShowLogIn && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black/50 backdrop-blur-sm z-50">
+      {ShowLogIn && createPortal(
+        <div className="fixed inset-0 z-[1000] flex min-h-screen items-center justify-center overflow-y-auto bg-[#17221c]/45 px-4 py-6 backdrop-blur-sm">
           <div className="relative">
             <LoginForm />
 
             {/* Close Button */}
             <button
               onClick={() => dispatch(HideLogIn())}
-              className="absolute top-2 right-2 bg-red-500 text-white rounded-full px-3 py-1 hover:bg-red-600 transition"
+              aria-label="Close login"
+              className="absolute -right-3 -top-3 flex h-9 w-9 items-center justify-center rounded-full border border-[#e6e9e4] bg-white text-[#5c665f] shadow-sm transition hover:bg-[#f4f6f3]"
             >
               ✕
             </button>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );

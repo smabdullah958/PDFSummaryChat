@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useSelector } from "react-redux";
 import Loader from "./ButtonLoader";
 import ReactMarkdown from "react-markdown";
+import { FileText, Send } from "lucide-react";
 
 let URL = process.env.NEXT_PUBLIC_BackendURL;
 
@@ -51,22 +52,20 @@ const ChatOption = () => {
   }, [ErrorMessage]);
 
   return (
-    <div className="w-full max-w-5xl mx-auto h-[90vh] flex flex-col bg-white rounded-3xl shadow-2xl overflow-hidden">
+    <div className="surface-card mx-auto flex h-[min(72vh,780px)] w-full max-w-5xl flex-col overflow-hidden">
       {/* ===== Header ===== */}
-      <div className="bg-[#92c7f2] px-8 py-5 flex items-center gap-4">
-        <div className="w-12 h-12 bg-white text-[#7eb6f1] font-bold rounded-full flex items-center justify-center shadow-md text-lg">
-          AI
-        </div>
+      <div className="flex items-center gap-3 border-b border-[#edf0ec] bg-white px-5 py-4 sm:px-7">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#eaf2ed] text-[#246b55]"><FileText size={18}/></div>
         <div>
-          <h2 className="text-white font-semibold text-xl">PDF Assistant</h2>
-          <p className="text-blue-100 text-sm">
+          <h2 className="text-sm font-semibold text-[#202522]">PDF assistant</h2>
+          <p className="text-xs text-[#828c85]">
             Ask anything about your document
           </p>
         </div>
       </div>
 
       {/* ===== Chat Area ===== */}
-      <div className="flex-1 overflow-y-auto bg-gray-100 p-6 space-y-6">
+      <div className="flex-1 space-y-5 overflow-y-auto bg-[#f8f9f7] p-4 sm:p-6">
         {Answere.map((ans, index) => (
           <div
             key={index}
@@ -75,10 +74,10 @@ const ChatOption = () => {
             }`}
           >
             <div
-              className={`max-w-md px-5 py-3 rounded-2xl shadow-md ${
+              className={`max-w-[85%] px-4 py-3 text-sm leading-6 ${
                 ans.type === "question"
-                  ? "bg-[#62aaf2] text-white rounded-br-md"
-                  : "bg-white border rounded-bl-md"
+                  ? "rounded-2xl rounded-br-md bg-[#246b55] text-white"
+                  : "surface-card rounded-2xl rounded-bl-md text-[#39443d]"
               }`}
             >
               <ReactMarkdown>{ans.text}</ReactMarkdown>
@@ -88,7 +87,7 @@ const ChatOption = () => {
 
         {loading && (
           <div className="flex justify-start">
-            <div className="bg-gray-200 px-5 py-3 rounded-2xl rounded-bl-md shadow-md border">
+            <div className="surface-card rounded-2xl rounded-bl-md px-5 py-3">
               <Loader />
             </div>
           </div>
@@ -96,22 +95,22 @@ const ChatOption = () => {
       </div>
 
       {/* ===== Input Area ===== */}
-      <div className="bg-white border-t px-6 py-4">
+      <div className="border-t border-[#edf0ec] bg-white px-4 py-4 sm:px-6">
         <div className="flex items-center gap-3">
           <input
             type="text"
             value={Question}
             onChange={(e) => SetQuestion(e.target.value)}
             placeholder="Type your question..."
-            className="flex-1 px-5 py-3 bg-gray-100 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-500 transition"
+            className="field-control flex-1 rounded-xl bg-[#f8f9f7]"
             onKeyDown={(e) => e.key === "Enter" && CallAPI()}
           />
 
           <button
             onClick={CallAPI}
-            className="px-6 py-3 bg-[#92c7f2] text-white rounded-full font-medium shadow-md transition"
+            className="primary-button h-11 px-4 text-sm"
           >
-            Send
+            <span className="hidden sm:inline">Send</span><Send size={16}/>
           </button>
         </div>
       </div>

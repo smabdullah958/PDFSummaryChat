@@ -6,6 +6,7 @@ import PDFLoader from "./ChatLoader";
 import DisplaySummary from "./DisplaySummary";
 import toast from "react-hot-toast";
 import { clearError } from "@/Libraries/ReduxToolkit/Slices/SummarySlice";
+import { FileUp } from "lucide-react";
 const SummaryPDF = () => {
   let dispatch = useDispatch();
   let { Loading, success, errorMessage, Summary } = useSelector(
@@ -36,12 +37,12 @@ const SummaryPDF = () => {
   }, [errorMessage, dispatch]);
 
   return (
-    <div className="flex flex-col justify-center items-center">
-      <div className="my-10  border-dotted border-2 border-gray-200 sm:px-10 rounded-2xl mt-16 bg-gray-50">
-        <div className=" mt-10 2xl:mt-20 w-80 sm:w-96 xl:w-[40vw] 2xl:w-[30vw]  p-5 rounded-3xl ">
-          <p className="mb-4 text-gray-400 text-sm sm:text-lg lg:text-xl text-center">
-            Supports PDF up to 5MB
-          </p>
+    <div className="flex flex-col items-center">
+      <div className="surface-card w-full max-w-3xl p-5 sm:p-8">
+        <div className="rounded-xl border border-dashed border-[#cdd8cf] bg-[#fafbf9] px-5 py-9 text-center sm:py-12">
+          <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#eaf2ed] text-[#246b55]"><FileUp size={22}/></span>
+          <p className="mb-1 text-sm font-semibold text-[#303a34]">Choose a PDF to summarize</p>
+          <p className="mb-5 text-xs text-[#89928c]">PDF files, up to 5 MB</p>
 
           {PdfFile && (
             <p className="text-gray-700 my-2 text-sm max-w-[90vw] text-center">
@@ -59,10 +60,10 @@ const SummaryPDF = () => {
           />
           <label
             htmlFor="pdf-upload"
-            className="flex items-center justify-center w-full px-6 py-4 border-2 border-dashed border-blue-300 rounded-lg cursor-pointer bg-blue-300 hover:bg-blue-300 hover:border-blue-400 transition-all duration-200 h-14 sm:h-20"
+            className="mx-auto flex h-11 w-fit items-center justify-center rounded-lg bg-[#246b55] px-5 text-sm font-semibold text-white transition hover:bg-[#194d3d]"
           >
-            <span className="text-sm font-semibold sm:text-lg lg:text-xl text-gray-700">
-              {PdfFile ? "Change PDF File" : "Choose PDF File"}
+            <span>
+              {PdfFile ? "Change file" : "Browse files"}
             </span>
           </label>
           {PdfFile && (

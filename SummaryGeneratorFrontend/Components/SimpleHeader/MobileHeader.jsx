@@ -1,76 +1,18 @@
 "use client";
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { FileText, Menu, X } from "lucide-react";
 import LogIn from "../Buttons/LogIn";
 import LogOut from "../Buttons/LogOut";
 
-const MobileHeader = () => {
+export default function MobileHeader() {
   const [showMenu, setShowMenu] = useState(false);
-
-  let closeMenu = () => {
-    setTimeout(() => {
-      setShowMenu(false);
-    }, 1000);
-  };
-
-  return (
-    <header className="md:hidden bg-[#92c7f2] shadow-lg ">
-      {/* Top bar with logo + burger */}
-      <div className=" px-6 flex items-center justify-between h-16">
-        {/* Burger button */}
-        {showMenu ? (
-          //CROSS ICON
-          <span className="mr-5">
-            <button onClick={() => setShowMenu(false)}>
-              <span className="absolute w-6 h-[2px] bg-white rotate-45 "></span>
-              <span className="absolute w-6 h-[2px] bg-white -rotate-45"></span>
-            </button>
-          </span>
-        ) : (
-          <button
-            onClick={() => setShowMenu(true)}
-            className="focus:outline-none"
-          >
-            <Image src="/burger.webp" alt="menu" width={30} height={30} />
-          </button>
-        )}
-        <div>
-          <LogOut />
-          <LogIn />
-        </div>
-      </div>
-
-      {/* Slide-down menu */}
-      {showMenu && (
-        <div className="absolute top-16 left-0 w-full bg-[#92c7f2] shadow-md z-50 animate-slideDown">
-          <nav className="flex flex-col gap-4 p-6 text-lg font-medium">
-            <Link
-              href="/"
-              className="text-white hover:text-yellow-300 transition-colors duration-300"
-              onClick={closeMenu}
-            >
-              Home
-            </Link>
-            <Link
-              href="/About"
-              className="text-white hover:text-yellow-300 transition-colors duration-300"
-              onClick={closeMenu}
-            >
-              About
-            </Link>
-            <Link
-              href="/Feature"
-              className="text-white hover:text-yellow-300 transition-colors duration-300"
-              onClick={closeMenu}
-            >
-              Feature
-            </Link>
-          </nav>
-        </div>
-      )}
-    </header>
-  );
-};
-
-export default MobileHeader;
+  const links = [["Home", "/"], ["Features", "/Feature"], ["About", "/About"]];
+  return <header className="sticky top-0 z-50 border-b border-[#e6e9e4] bg-[#f7f7f4]/95 backdrop-blur md:hidden">
+    <div className="flex h-16 items-center justify-between px-5">
+      <Link href="/" className="flex items-center gap-2 font-semibold"><span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#246b55] text-white"><FileText size={16}/></span>Papertrail<span className="text-[#246b55]">.</span></Link>
+      <div className="flex items-center gap-3"><LogOut/><LogIn/><button aria-label="Toggle navigation" onClick={() => setShowMenu(!showMenu)} className="rounded-lg p-2 text-[#46524b]">{showMenu ? <X size={20}/> : <Menu size={20}/>}</button></div>
+    </div>
+    {showMenu && <nav className="border-t border-[#e6e9e4] bg-white px-5 py-3">{links.map(([label, href]) => <Link key={href} href={href} onClick={() => setShowMenu(false)} className="block rounded-lg px-3 py-3 text-sm font-medium text-[#46524b] hover:bg-[#f4f6f3]">{label}</Link>)}</nav>}
+  </header>;
+}

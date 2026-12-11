@@ -51,33 +51,36 @@ const LoginForm = () => {
   }, [success, dispatch]);
 
   return (
-    <div className="bottom-52">
+    <div>
       {/* Card Container */}
-      <div className="bg-blue-100 shadow-2xl rounded-2xl p-8 w-[90vw] sm:w-[350px] ">
-        <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
+      <div className="surface-card w-[90vw] max-w-[390px] p-6 sm:p-8">
+        <p className="eyebrow mb-2 text-center">Welcome back</p>
+        <h2 className="mb-6 text-center text-2xl font-semibold tracking-tight text-[#202522]">
           Login
         </h2>
 
         <span className="my-3 text-red-300">{errorMessage}</span>
 
         {/* Email Input */}
-        <input
+        <label className="field-label" htmlFor="login-email">Email address</label><input
           type="email"
+          id="login-email"
           placeholder="test@gmail.com"
           onChange={HandleFields}
           name="Email"
           value={Form.Email}
-          className="w-full px-4 py-3 mb-6 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
+          className="field-control mb-5"
           required
         />
         {/* Password Input */}
-        <input
+        <label className="field-label" htmlFor="login-password">Password</label><input
           type="password"
+          id="login-password"
           placeholder="******"
           onChange={HandleFields}
           name="Password"
           value={Form.Password}
-          className="w-full px-4 py-3 mb-6 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400"
+          className="field-control mb-5"
           required
         />
 
@@ -85,7 +88,7 @@ const LoginForm = () => {
         <button
           disabled={Loading}
           onClick={HandleButton}
-          className={`w-full py-3 bg-[#67a1db] text-white font-semibold rounded-xl hover:bg-[#65a9ec] transition duration-300 shadow-md ${Loading ? "opacity-40" : "opacity-100"}`}
+          className={`primary-button min-h-12 w-full ${Loading ? "opacity-40" : ""}`}
         >
           {Loading ? <Loader /> : "Login"}
         </button>

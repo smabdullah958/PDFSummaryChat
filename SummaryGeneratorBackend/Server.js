@@ -1,33 +1,55 @@
 require("dotenv").config();
-console.log("Port No", process.env.Port, process.env.FrontendURL);
-let PortNo = process.env.Port;
-let URL = process.env.FrontendURL;
+
+const PortNo = process.env.Port;
+const FrontendURL = process.env.FrontendURL;
+
+console.log("Port No:", PortNo, "Frontend URL:", FrontendURL);
+
 const cookieParser = require("cookie-parser");
-let express = require("express");
-let App = express();
+const express = require("express");
+const App = express();
+const cors = require("cors");
+const ConnectDatabase = require("./Config/connection.js");
+
 App.set("trust proxy", 1);
-let cors = require("cors");
+
+// Middleware
 App.use(cookieParser());
+
 App.use(
   cors({
-    origin: URL,
+    origin: FrontendURL,
     credentials: true,
   }),
 );
+
 App.use(express.json());
 
-//create database connecton
-let mongoose = require("mongoose");
-mongoose.connect(`${process.env.Connection}/ChatSummary`);
+// File Upload Configuration
+const upload = require("./Config/multerConfig");
 
-//for file upload
-let upload = require("./Config/multerConfig");
-
-let AuthController = require("./Routes/AuthRoute");
-let SummaryRoute = require("./Routes/SummaryRoutes");
-let PDFChat = require("./Routes/PDFChatRoute.js");
+// Routes
+const AuthController = require("./Routes/AuthRoute");
+const SummaryRoute = require("./Routes/SummaryRoutes");
+const PDFChat = require("./Routes/PDFChatRoute.js");
 
 App.use("/AuthRoute", AuthController);
 App.use("/SummaryRoute", upload.single("pdf"), SummaryRoute);
 App.use("/PDFChat", upload.single("pdf"), PDFChat);
-App.listen(PortNo);
+
+// Start Server
+async function StartServer() {
+  try {
+    await ConnectDatabase();
+
+    App.listen(PortNo, () => {
+      console.log(`Server listening on port ${PortNo}`);
+    });
+  } catch (error) {
+    console.error("MongoDB connection failed:", error.message);
+
+    process.exitCode = 1;
+  }
+}
+
+StartServer();

@@ -49,55 +49,54 @@ export default function SignUpPage() {
   }, [success, router, dispatch]);
 
   return (
-    <div
-      className=" h-screen flex items-center justify-center bg-gradient-to-r from-indigo-200
-     via-purple-200 to-pink-200 sm:overflow-y-hidden"
-    >
-      <div className="w-full max-w-md p-8 bg-white shadow-2xl rounded-2xl">
-        <h2 className="text-3xl font-bold text-center text-indigo-600 mb-6">
+    <main className="app-shell flex min-h-[calc(100vh-72px)] items-center justify-center px-5 py-12">
+      <div className="surface-card w-full max-w-md p-6 sm:p-9">
+        <p className="eyebrow mb-3 text-center">Get started</p>
+        <h2 className="mb-2 text-center text-2xl font-semibold tracking-tight text-[#202522]">
           Create an Account
         </h2>
+        <p className="mb-7 text-center text-sm text-[#7a847d]">Create your workspace and make more of every document.</p>
 
         <div className="space-y-5">
           <span className="text-red-300 ">{Errormessage}</span>
           {/* Full Name */}
           <div>
-            <label className="block text-sm font-medium text-gray-700">
+            <label className="field-label">
               Full Name
             </label>
             <input
               {...register("Name")}
               type="text"
               placeholder="John Doe"
-              className="w-full px-4 py-2 mt-1 border rounded-xl focus:ring-2 focus:ring-indigo-400 focus:outline-none"
+              className="field-control"
             />
             <p className="text-red-500 text-sm mt-1">{errors.Name?.message}</p>
           </div>
 
           {/* Email */}
           <div>
-            <label className="block text-sm font-medium text-gray-700">
+            <label className="field-label">
               Email Address
             </label>
             <input
               type="email"
               {...register("Email")}
               placeholder="you@example.com"
-              className="w-full px-4 py-2 mt-1 border rounded-xl focus:ring-2 focus:ring-indigo-400 focus:outline-none"
+              className="field-control"
             />
             <p className="text-red-500 text-sm mt-1">{errors.Email?.message}</p>
           </div>
 
           {/* Password */}
           <div>
-            <label className="block text-sm font-medium text-gray-700">
+            <label className="field-label">
               Password
             </label>
             <input
               type="password"
               {...register("Password")}
               placeholder="••••••••"
-              className="w-full px-4 py-2 mt-1 border rounded-xl focus:ring-2 focus:ring-indigo-400 focus:outline-none"
+              className="field-control"
             />
             <p className="text-red-500 text-sm mt-1">
               {errors.Password?.message}
@@ -107,13 +106,12 @@ export default function SignUpPage() {
           {/* Submit Button */}
           <button
             onClick={handleSubmit(SubmitForm)}
-            className={`w-full py-2 text-white font-semibold bg-indigo-600 rounded-xl shadow-md
-             hover:bg-indigo-700 transition duration-200 ${Loading ? "opacity-50" : "opacity-100"}`}
+            className={`primary-button mt-2 min-h-12 w-full ${Loading ? "opacity-50" : ""}`}
           >
             {Loading ? <Loader /> : "Sign Up"}
           </button>
         </div>
       </div>
-    </div>
+    </main>
   );
 }

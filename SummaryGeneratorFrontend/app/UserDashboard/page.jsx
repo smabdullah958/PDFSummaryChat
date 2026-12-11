@@ -1,15 +1,12 @@
 import SummaryPDF from "@/Components/SummaryPDF.jsx";
 const HomePage = () => {
   return (
-    <div className="overflow-x-hidden flex flex-col justify-center items-center mt-10 2xl:mt-20 text-justify">
-      <h1 className="text-3xl md:mt-28 md:text-4xl xl:text-5xl font-bold">
-        Dashboard
-      </h1>
-      <p className="mt-5 text-justify px-5 text-sm md:text-lg xl:text-xl 2xl:text-2xl">
-        Upload a document to start summarizing with AI
-      </p>
+    <main className="app-shell min-h-[calc(100vh-72px)] px-5 py-12 md:px-8 md:py-16">
+      <div className="mx-auto max-w-5xl">
+      <div className="mb-8"><p className="eyebrow mb-3">Document workspace</p><h1 className="text-3xl font-semibold tracking-tight md:text-4xl">Summarize a PDF</h1><p className="mt-2 text-sm leading-6 text-[#727b75] md:text-base">Get a clear overview of the ideas that matter.</p></div>
       <SummaryPDF />
-    </div>
+      </div>
+    </main>
   );
 };
 

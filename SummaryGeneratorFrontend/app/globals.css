@@ -1,26 +1,37 @@
 @import "tailwindcss";
 
-/* :root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root {
+  color-scheme: light;
+  --paper: #f7f7f4;
+  --surface: #ffffff;
+  --ink: #202522;
+  --muted: #727b75;
+  --line: #e6e9e4;
+  --accent: #246b55;
+  --accent-dark: #194d3d;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+* { box-sizing: border-box; }
+html { min-height: 100%; background: var(--paper); }
 body {
-  background: var(--background);
-  color: var(--foreground);
+  min-height: 100vh;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
   font-family: Arial, Helvetica, sans-serif;
-} */
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+::selection { background: #d4e8df; color: var(--ink); }
+
+.app-shell { min-height: 100vh; background: var(--paper); }
+.surface-card { border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: 0 8px 26px rgb(28 42 34 / 4%); }
+.eyebrow { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.field-label { display: block; margin-bottom: 8px; color: #4d5751; font-size: 13px; font-weight: 600; }
+.field-control { width: 100%; border: 1px solid #dfe4de; border-radius: 10px; background: #fff; padding: 12px 14px; color: var(--ink); outline: none; transition: border-color .2s, box-shadow .2s; }
+.field-control:focus { border-color: #6b9f8b; box-shadow: 0 0 0 3px rgb(36 107 85 / 12%); }
+.primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 10px; background: var(--accent); color: white; font-weight: 650; transition: background .2s, transform .2s; }
+.primary-button:hover { background: var(--accent-dark); transform: translateY(-1px); }
+.soft-button { border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink); transition: background .2s; }
+.soft-button:hover { background: #f2f5f2; }
