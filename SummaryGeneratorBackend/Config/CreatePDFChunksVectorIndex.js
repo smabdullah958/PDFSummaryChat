@@ -49,7 +49,7 @@ async function CreatePDFChunksVectorIndex() {
       ) {
         throw new Error(
           `Atlas index ${INDEX_NAME} already exists with a different or unverifiable definition. It was not changed.`,
-        );
+c        );
       }
 
       console.log(`Atlas Vector Search index ${INDEX_NAME} already matches.`);
